@@ -187,6 +187,15 @@ const S=[
 const RANK=['grand-central','owen-house-by-hmlet','chancellor-orchard','wink-perak-road','arcadia','oxford','in-farrer-park','ibis-budget-singapore-tulip','fragrance-balestier','ibis-budget-singapore-dahlia'];
 const BADGE={'grand-central':'Best overall','wink-perak-road':'Cheapest overall','ibis-budget-singapore-dahlia':'Cheapest two rooms'};
 S.forEach(s=>s.rank=RANK.indexOf(s.slug)+1);S.sort((a,b)=>a.rank-b.rank);
+const AREA={
+ 'Orchard':"Singapore's main shopping street. Plenty to eat and buy, but most sights are a short MRT ride away.",
+ 'Farrer Park':"The edge of Little India. Cheap eats and the 24-hour Mustafa Centre, 2–4 MRT stops from the main sights.",
+ 'Little India':"Colourful, busy and cheap, with temples and food on the doorstep. A few MRT stops from Marina Bay.",
+ 'Lavender':"Old shophouse streets with cafés and hawker food. Good value and a few MRT stops from the centre.",
+ 'Bras Basah':"The most central area on this list. Museums, Bugis and City Hall are walkable, and Marina Bay is a short ride.",
+ 'Geylang':"A local food hub east of the centre that is also the red-light district. Cheapest, about 15–20 minutes to the sights by MRT.",
+ 'Novena':"A quiet, residential stretch known for local food. The least convenient for the MRT."
+};
 const SUB=['Staff','Facilities','Cleanliness','Comfort','Value','Location'];
 // Free-licence photos from Wikimedia Commons: [file, caption, author, licence, licence URL, source page]
 const CC='https://creativecommons.org/licenses/', WM='https://commons.wikimedia.org/wiki/File:';
@@ -232,6 +241,7 @@ function render(){
       <div class="stayhead"><div><div class="eyebrow">${s.area} · ${s.addr}</div><h3>${s.rank}. ${s.n}</h3></div><div class="score">${s.sc} <span>/ 10 from ${s.rv} reviews</span></div></div>
       <div class="pills">${pills}</div>
       ${fig(s)}
+      <p class="note"><b>The area:</b> ${AREA[s.area]}</p>
       <div class="cols"><div>
         <div class="scroll"><table><thead><tr><th>5 nights, taxes included</th><th class="num">Non-refundable</th><th class="num">Free cancellation</th></tr></thead><tbody>${rows}</tbody></table></div>
         <ul>${s.notes.map(n=>`<li>${n}</li>`).join('')}<li>Getting around: ${s.mrt}.</li></ul>
