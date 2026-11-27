@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Singapore Stay Shortlist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column; a comparison table up top, then one section per stay with a cost table beside review scores. */
+:root{
+  /* Single light theme by choice: pink accent on a blush ground. */
+  color-scheme:light;
+  --bg:#fdf5f8; --surface:#ffffff; --fg:#2b1420; --muted:#7b5d6b; --line:#f1d8e2;
+  --accent:#c2185b; --accent-soft:#fce3ed; --warn:#a4550a; --warn-soft:#fbeedd; --good:#1d6b3a; --good-soft:#e2f3e7;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem 4rem}
+.wrap{max-width:60rem;margin:0 auto;display:flex;flex-direction:column;gap:2.5rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.35rem;font-weight:700}
+p{margin:0;max-width:65ch}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header{display:flex;flex-direction:column;gap:.75rem}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;color:var(--muted);font-size:.95rem}
+.facts b{color:var(--fg);font-weight:600}
+section{display:flex;flex-direction:column;gap:1rem}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);align-self:flex-start;flex-wrap:wrap}
+.toggle button{font:inherit;font-size:.9rem;font-weight:500;border:0;background:transparent;color:var(--muted);padding:.45rem .9rem;border-radius:999px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+.php{font-weight:600}
+.sub{display:block;color:var(--muted);font-size:.82rem}
+.group td{background:var(--accent-soft);font-weight:600;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.stay{border-top:2px solid var(--fg);padding-top:1.25rem;gap:1rem}
+.stayhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;align-items:baseline}
+.score{font-family:var(--display);font-weight:700;font-size:1.1rem;white-space:nowrap}
+.score span{font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.5rem}
+.cols>div{min-width:0;display:flex;flex-direction:column;gap:.75rem}
+@media (max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-block;font-size:.8rem;font-weight:600;padding:.2rem .6rem;border-radius:999px}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pills{display:flex;flex-wrap:wrap;gap:.4rem}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.35rem .6rem;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.3rem;max-width:65ch}
+.cta{display:inline-block;align-self:flex-start;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;padding:.6rem 1rem;border-radius:8px}
+.note{color:var(--muted);font-size:.9rem}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem;display:flex;flex-direction:column;gap:.5rem}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Wedding trip · group of five</div>
+  <h1>Singapore Stay Shortlist</h1>
+  <div class="facts"><span><b>15–20 April 2027</b> · 5 nights</span><span><b>1 couple + 3 friends</b></span><span>Prices checked <b>28 Nov 2026</b> on Booking.com</span></div>
+  <p>Ten places that keep each friend's share under ₱20,000 for the whole stay. Every price is the total for 5 nights with taxes and fees included. The couple pays for their own room; the three friends split the triple.</p>
+</header>
+
+<section>
+  <h2>Compare at a glance</h2>
+  <p class="note">Non-refundable rates are cheapest. Switch to free cancellation if you want to be able to move once the wedding venue is announced.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:.75rem">
+  <div class="toggle" role="group" aria-label="Currency">
+    <button id="cur-PHP" type="button" aria-pressed="true">₱ PHP</button>
+    <button id="cur-CAD" type="button" aria-pressed="false">C$ CAD</button>
+    <button id="cur-SGD" type="button" aria-pressed="false">S$ SGD</button>
+  </div>
+  <div class="toggle" role="group" aria-label="Rate type">
+    <button id="btn-nr" type="button" aria-pressed="true">Cheapest (non-refundable)</button>
+    <button id="btn-fc" type="button" aria-pressed="false">Free cancellation</button>
+  </div>
+  </div>
+  <div class="scroll"><table id="summary"></table></div>
+  <p class="note">Converted at S$1 = ₱49.36 = C$1.103 (27 Nov 2026). Your card's rate will differ slightly.</p>
+</section>
+
+<section>
+  <h2>Our pick</h2>
+  <ul>
+    <li><b>Best overall: Hotel Grand Central.</b> Highest-rated of the two-room options, right behind Orchard Road, and free cancellation costs only about S$100 more for both rooms.</li>
+    <li><b>Cheapest two rooms: ibis budget Dahlia.</b> About ₱29,000 for the couple and ₱12,600 per friend, but it is in Geylang, further out and next to the red-light streets.</li>
+    <li><b>Cheapest overall: one family room.</b> Rest and Relax Hostel or Owen House put all five in one room, which means the couple gets no privacy.</li>
+  </ul>
+</section>
+
+<div id="stays" style="display:flex;flex-direction:column;gap:2.5rem"></div>
+
+<section>
+  <h2>Good to know</h2>
+  <ul>
+    <li><b>The wedding venue is unknown.</b> A taxi or Grab from any of these to almost anywhere in Singapore takes 15–30 minutes and costs roughly S$15–30.</li>
+    <li><b>No short Airbnb stays.</b> Private homes in Singapore cannot legally be rented for under three months, so hotels and hostels are the real options.</li>
+    <li><b>Deal prices can change.</b> Owen House, Hotel Grand Central, Hotel Chancellor and Asphodel Inn were showing Black Friday prices when checked.</li>  </ul>
+</section>
+
+<footer>
+  <span>Scores are Booking.com guest ratings out of 10. Review notes are a summary of those category scores, written for this page.</span>
+  <span>Nearest-station notes are approximate. Confirm room type, bed setup and cancellation terms on the booking page before paying.</span>
+</footer>
+</div>
+
+<script>
+const PHP=49.3626, CAD=1.10328;
+const Q='?checkin=2027-04-15&checkout=2027-04-20&group_children=0&selected_currency=SGD&group_adults=5&no_rooms=';
+// two/three/five: [non-refundable total SGD, free-cancellation total SGD]; null = not offered
+const S=[
+ {g:1,n:'Rest and Relax Hostel',slug:'wink-perak-road',area:'Little India',addr:'6 Perak Road',mrt:'Rochor and Jalan Besar stations',sc:7.7,rv:'2,698',
+  five:[1026,null],fiveRoom:'Family Room with Bathroom: 4 single beds and 1 futon',fcBy:null,bf:true,
+  sub:[8.7,7.8,8.1,8.0,8.2,8.6],
+  rev:'Guests rate the staff, location and value highest. It is a hostel, so expect simple rooms and shared common areas; this room has its own bathroom.',
+  notes:['Breakfast is included.','Non-refundable only for this room.','The search listing showed S$858 for five, but the hotel page showed S$1,026. The higher figure is used here; check the page.']},
+ {g:1,n:'Owen House by Hmlet',slug:'owen-house-by-hmlet',area:'Farrer Park',addr:'2 Owen Road',mrt:'Farrer Park station',sc:7.7,rv:'2,680',deal:true,
+  five:[1577,1753],fiveRoom:'Family Double Room: 2 queen beds and 1 sofa bed',fcBy:'12 April',
+  sub:[8.7,7.6,7.9,7.9,7.8,8.8],
+  rev:'Location and staff score well. Facilities are the weakest category, which fits a no-frills city hotel.',
+  notes:['Free-cancellation rate lets you pay at the property.','Two separate rooms here cost more: about S$894 for a queen room plus S$1,227 for a three-person family room.']},
+ {g:2,n:'ibis budget Singapore Dahlia',slug:'ibis-budget-singapore-dahlia',area:'Geylang',addr:'10 Lorong 20 Geylang',mrt:'Aljunied station, about 10 minutes on foot',sc:7.2,rv:'113',
+  two:[586,689],twoRoom:'Superior Double Room',three:[765,899],threeRoom:'Superior Triple Room',fcBy:'14 April',
+  sub:[8.7,7.5,7.9,7.4,7.6,7.5],
+  rev:'Staff are rated well and the place is described as newly refurbished. Location is its lowest score, and there are only 113 reviews so far.',
+  notes:['Geylang is known for excellent local food and for its red-light streets. It is safe, but not everyone is comfortable there at night.','About 4 km from the centre.']},
+ {g:2,n:'Fragrance Hotel – Balestier',slug:'fragrance-balestier',area:'Novena',addr:'255 Balestier Road',mrt:'No station close by; bus or a 15-minute walk to Novena or Toa Payoh',sc:7.3,rv:'429',
+  two:[656,767],twoRoom:'Superior Double Room',three:[809,947],threeRoom:'Superior Family Room (sleeps 3)',fcBy:'12 April',
+  sub:[8.4,7.3,7.7,7.6,7.5,7.8],
+  rev:'A plain budget hotel with friendly staff and strong Wi-Fi scores. Facilities are basic.',
+  notes:['The least convenient of the list for the MRT.','Balestier Road is a local food street.']},
+ {g:2,n:'ibis budget Singapore Tulip',slug:'ibis-budget-singapore-tulip',area:'Geylang',addr:'3 Lorong 10 Geylang',mrt:'Kallang or Aljunied stations',sc:7.6,rv:'43',
+  two:[657,773],twoRoom:'Superior Double Room',three:[836,983],threeRoom:'Superior Triple Room',fcBy:'14 April',
+  sub:[9.3,7.7,7.9,8.0,8.2,7.5],
+  rev:'Very high staff and value scores, but from only 43 reviews, so treat the rating with caution.',
+  notes:['Same Geylang caveat as the Dahlia.']},
+ {g:2,n:'Arcadia Hotel',slug:'arcadia',area:'Lavender',addr:'32 Hamilton Road',mrt:'Lavender and Bendemeer stations',sc:7.0,rv:'278',
+  two:[737,null],twoRoom:'Superior Queen Room',three:[1073,null],threeRoom:'Family Room: 1 double and 1 single bed',fcBy:null,bf:true,
+  sub:[8.3,7.4,7.7,7.8,7.3,8.5],
+  rev:'Location and staff are the strong points. Value for money is its lowest score.',
+  notes:['Breakfast is included in both rooms.','Non-refundable only, though the listing says dates can be rescheduled.']},
+ {g:2,n:'Hotel Grand Central',slug:'grand-central',area:'Orchard',addr:'22 Cavenagh Road',mrt:'Somerset station',sc:7.8,rv:'1,044',deal:true,
+  two:[831,875],twoRoom:'Deluxe Double or Twin Room',three:[1097,1155],threeRoom:'Deluxe Triple Room: 1 queen and 1 single bed',fcBy:'13 April',
+  sub:[8.4,7.6,8.2,8.3,7.9,9.1],
+  rev:'The best-reviewed two-room option. Guests praise the quiet, central spot just behind Orchard Road and clean, compact rooms that appear recently refurbished.',
+  notes:['Has a swimming pool.','Free-cancellation rate lets you pay at the property.']},
+ {g:2,n:'Hotel Chancellor@Orchard',slug:'chancellor-orchard',area:'Orchard',addr:'28 Cavenagh Road',mrt:'Somerset station',sc:7.3,rv:'524',deal:true,
+  two:[831,875],twoRoom:'Deluxe Double or Twin Room',three:[1097,1155],threeRoom:'Deluxe Triple Room',fcBy:'13 April',
+  sub:[8.1,7.2,7.9,7.9,7.4,8.8],
+  rev:'Next door to Hotel Grand Central at the same price, with slightly lower scores in every category.',
+  notes:['Has a swimming pool.','A fallback if Grand Central sells out.']},
+ {g:2,n:'Asphodel Inn',slug:'in-farrer-park',area:'Farrer Park',addr:'380 Race Course Road',mrt:'Farrer Park station',sc:7.1,rv:'99',deal:true,
+  two:[861,991],twoRoom:'Superior Double with window',three:[1099,1263],threeRoom:'Deluxe Triple with window: 1 double and 1 single bed',fcBy:'10 April',
+  sub:[8.1,7.2,7.7,7.6,7.4,7.9],
+  rev:'Newly renovated with middling scores across the board, from only 99 reviews.',
+  notes:['With free cancellation, each friend pays just over ₱20,000.','Also has a four-person room at S$1,277.']},
+ {g:2,n:'Oxford Hotel',slug:'oxford',area:'Bras Basah',addr:'218 Queen Street',mrt:'Bras Basah and Bencoolen stations',sc:7.0,rv:'1,280',
+  two:[null,830],twoRoom:'Standard Twin Room',three:[null,1140],threeRoom:'Superior Triple Room: 3 single beds',fcBy:'12 April',
+  sub:[8.1,6.9,7.2,7.2,7.5,8.9],
+  rev:'The most central for sightseeing, and location is its top score. Facilities, cleanliness and comfort are the lowest on this list, so expect a dated hotel.',
+  notes:['Every rate shown was free cancellation with payment at the property; there was no cheaper non-refundable price.','Walkable to the museums and Bugis.']}
+];
+const SUB=['Staff','Facilities','Cleanliness','Comfort','Value','Location'];
+let mode=0;
+const f=(n,d)=>Math.round(n).toLocaleString('en-US');
+const CUR={PHP:['₱',PHP],CAD:['C$',CAD],SGD:['S$',1]};
+let cur='PHP';
+try{const c=localStorage.getItem('cur');if(CUR[c])cur=c}catch(e){}
+const money=s=>s==null?'<span class="sub">Not offered</span>':`<span class="php">${CUR[cur][0]}${f(s*CUR[cur][1])}</span>`;
+// fall back to the other rate type when one is missing, and say so
+const pick=a=>a?(a[mode]!=null?{v:a[mode],alt:false}:{v:a[1-mode],alt:true}):null;
+const cell=(a,div)=>{const p=pick(a);if(!p)return '—';return money(p.v/(div||1))+(p.alt?`<span class="sub">${mode?'non-refundable only':'free cancellation only'}</span>`:'')};
+const link=s=>`https://www.booking.com/hotel/sg/${s.slug}.html${Q}${s.g==1?1:2}`;
+function render(){
+  let h='<thead><tr><th>Stay</th><th>Area</th><th class="num">Score</th><th class="num">Couple\'s room</th><th class="num">Triple room</th><th class="num">Each friend pays</th></tr></thead><tbody>';
+  h+='<tr class="group"><td colspan="6">One room for all five (split five ways)</td></tr>';
+  S.filter(s=>s.g==1).forEach(s=>{h+=`<tr><td><a href="#${s.slug}">${s.n}</a></td><td>${s.area}</td><td class="num">${s.sc}</td><td class="num">${cell(s.five,2.5)}<span class="sub">two-fifths share</span></td><td class="num">${cell(s.five)}<span class="sub">whole room</span></td><td class="num">${cell(s.five,5)}</td></tr>`});
+  h+='<tr class="group"><td colspan="6">Two rooms (couple + triple)</td></tr>';
+  S.filter(s=>s.g==2).forEach(s=>{h+=`<tr><td><a href="#${s.slug}">${s.n}</a></td><td>${s.area}</td><td class="num">${s.sc}</td><td class="num">${cell(s.two)}</td><td class="num">${cell(s.three)}</td><td class="num">${cell(s.three,3)}</td></tr>`});
+  document.getElementById('summary').innerHTML=h+'</tbody>';
+  document.getElementById('stays').innerHTML=S.map(s=>{
+    const row=(label,room,a,div,who)=>`<tr><td><b>${label}</b><span class="sub">${room}</span></td><td class="num">${a[0]==null?money(null):money(a[0])}</td><td class="num">${a[1]==null?money(null):money(a[1])}</td></tr>`+
+      (div?`<tr><td>${who}</td><td class="num">${a[0]==null?'—':money(a[0]/div)}</td><td class="num">${a[1]==null?'—':money(a[1]/div)}</td></tr>`:'');
+    const rows=s.g==1?row('One room for five',s.fiveRoom,s.five,5,'Each person pays'):row("Couple's room",s.twoRoom,s.two)+row('Triple room',s.threeRoom,s.three,3,'Each friend pays');
+    const pills=[s.fcBy?`<span class="pill good">Free cancellation until ${s.fcBy} on the flexible rate</span>`:'<span class="pill warn">Non-refundable only</span>',
+      s.bf?'<span class="pill good">Breakfast included</span>':'',s.deal?'<span class="pill warn">Black Friday price</span>':''].join('');
+    const bars=s.sub.map((v,i)=>`<span>${SUB[i]}</span><span class="bar"><i style="width:${v*10}%"></i></span><span>${v.toFixed(1)}</span>`).join('');
+    return `<section class="stay" id="${s.slug}">
+      <div class="stayhead"><div><div class="eyebrow">${s.area} · ${s.addr}</div><h3>${s.n}</h3></div><div class="score">${s.sc} <span>/ 10 from ${s.rv} reviews</span></div></div>
+      <div class="pills">${pills}</div>
+      <div class="cols"><div>
+        <div class="scroll"><table><thead><tr><th>5 nights, taxes included</th><th class="num">Non-refundable</th><th class="num">Free cancellation</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <ul>${s.notes.map(n=>`<li>${n}</li>`).join('')}<li>Getting around: ${s.mrt}.</li></ul>
+      </div><div>
+        <div class="eyebrow">What guests say</div><p>${s.rev}</p>
+        <div class="bars">${bars}</div>
+      </div></div>
+      <a class="cta" href="${link(s)}" target="_blank" rel="noopener">See photos and book on Booking.com</a>
+    </section>`}).join('');
+}
+const bn=document.getElementById('btn-nr'),bf=document.getElementById('btn-fc');
+function set(m){mode=m;bn.setAttribute('aria-pressed',m==0);bf.setAttribute('aria-pressed',m==1);render()}
+bn.addEventListener('click',()=>set(0));bf.addEventListener('click',()=>set(1));
+function setCur(c){cur=c;try{localStorage.setItem('cur',c)}catch(e){}
+  Object.keys(CUR).forEach(k=>document.getElementById('cur-'+k).setAttribute('aria-pressed',k==c));render()}
+Object.keys(CUR).forEach(k=>document.getElementById('cur-'+k).addEventListener('click',()=>setCur(k)));
+setCur(cur);
+</script>
+
+</body>
+</html>
