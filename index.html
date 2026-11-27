@@ -62,6 +62,12 @@ td.num,th.num{text-align:right;white-space:nowrap}
 .bar i{display:block;height:100%;background:var(--accent)}
 ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.3rem;max-width:65ch}
 .cta{display:inline-block;align-self:flex-start;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;padding:.6rem 1rem;border-radius:8px}
+.cta.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+figure{margin:0;display:flex;flex-direction:column;gap:.4rem}
+figure img{display:block;width:100%;max-width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:10px;background:var(--accent-soft)}
+@media (max-width:720px){figure img{aspect-ratio:16/10}}
+figcaption{font-size:.8rem;color:var(--muted)}
 .note{color:var(--muted);font-size:.9rem}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem;display:flex;flex-direction:column;gap:.5rem}
 </style>
@@ -176,6 +182,23 @@ const S=[
   notes:['Every rate shown was free cancellation with payment at the property; there was no cheaper non-refundable price.','Walkable to the museums and Bugis.']}
 ];
 const SUB=['Staff','Facilities','Cleanliness','Comfort','Value','Location'];
+// Free-licence photos from Wikimedia Commons: [file, caption, author, licence, licence URL, source page]
+const CC='https://creativecommons.org/licenses/', WM='https://commons.wikimedia.org/wiki/File:';
+const IMG={
+ 'wink-perak-road':['perak','Perak Road, the hostel\'s street, in 2006','Sengkang','Copyrighted free use','',WM+'Perak_Road,_Sep_06.JPG'],
+ 'owen-house-by-hmlet':['owen','Owen House on the corner of Owen Road, 2025','Chainwit.','CC BY 4.0',CC+'by/4.0',WM+'Owen_Rd_%26_Serangoon_Rd_Junction_in_Rochor_SG_(2025).jpg'],
+ 'ibis-budget-singapore-dahlia':['geylang1','Shophouses on Geylang Road, the neighbourhood\'s main street, 2021','Aquilaa1','CC BY-SA 4.0',CC+'by-sa/4.0',WM+'Geylang_road_shophouses.jpg'],
+ 'fragrance-balestier':['balestier','Shophouses on Balestier Road, the hotel\'s street, in 2006','Terence Ong','CC BY 2.5',CC+'by/2.5',WM+'Balestier_Road_shophouses.JPG'],
+ 'ibis-budget-singapore-tulip':['geylang2','Geylang Road, 2025','LN9267','CC BY-SA 4.0',CC+'by-sa/4.0',WM+'Geylang_Road_06-08-2025.jpg'],
+ 'arcadia':['arcadia','Arcadia Hotel, 2023','Robert Sim','CC BY-SA 4.0',CC+'by-sa/4.0',WM+'Arcadia_Hotel,_Singapore_-_20231209_RSKY.jpg'],
+ 'grand-central':['grandcentral','Hotel Grand Central in 2005; reviews say it has been refurbished since','Sengkang','Copyrighted free use','',WM+'Hotel_Grand_Central,_Dec_05.JPG'],
+ 'chancellor-orchard':['emerald','Emerald Hill Road with Orchard Central behind, a short walk from the hotel, 2023','Renek78','CC0',CC.replace('licenses/','publicdomain/zero/1.0/'),WM+'Emerald_Hill_Road,_Singapore_in_2023.jpg'],
+ 'in-farrer-park':['racecourse','Race Course Road, the inn\'s street, in 2006','Sengkang','Copyrighted free use','',WM+'Race_Course_Road,_Aug_06.JPG'],
+ 'oxford':['queen','Queen Street, the hotel\'s street, in 2006','Terence Ong','CC BY 2.5',CC+'by/2.5',WM+'Queen_Street,_Singapore_4.JPG']
+};
+const fig=s=>{const m=IMG[s.slug];if(!m)return '';const lic=m[4]?`<a href="${m[4]}" target="_blank" rel="noopener">${m[3]}</a>`:m[3];
+  return `<figure><img src="img/${m[0]}.jpg" alt="${m[1]}" loading="lazy"><figcaption>${m[1]}. Photo: <a href="${m[5]}" target="_blank" rel="noopener">${m[2]}, Wikimedia Commons</a>, ${lic}, cropped.</figcaption></figure>`};
+const maps=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.n+', '+s.addr+', Singapore');
 let mode=0;
 const f=(n,d)=>Math.round(n).toLocaleString('en-US');
 const CUR={PHP:['₱',PHP],CAD:['C$',CAD],SGD:['S$',1]};
@@ -203,6 +226,7 @@ function render(){
     return `<section class="stay" id="${s.slug}">
       <div class="stayhead"><div><div class="eyebrow">${s.area} · ${s.addr}</div><h3>${s.n}</h3></div><div class="score">${s.sc} <span>/ 10 from ${s.rv} reviews</span></div></div>
       <div class="pills">${pills}</div>
+      ${fig(s)}
       <div class="cols"><div>
         <div class="scroll"><table><thead><tr><th>5 nights, taxes included</th><th class="num">Non-refundable</th><th class="num">Free cancellation</th></tr></thead><tbody>${rows}</tbody></table></div>
         <ul>${s.notes.map(n=>`<li>${n}</li>`).join('')}<li>Getting around: ${s.mrt}.</li></ul>
@@ -210,7 +234,8 @@ function render(){
         <div class="eyebrow">What guests say</div><p>${s.rev}</p>
         <div class="bars">${bars}</div>
       </div></div>
-      <a class="cta" href="${link(s)}" target="_blank" rel="noopener">See photos and book on Booking.com</a>
+      <div class="btns"><a class="cta" href="${link(s)}" target="_blank" rel="noopener">See photos and book on Booking.com</a>
+      <a class="cta alt" href="${maps(s)}" target="_blank" rel="noopener">Open in Google Maps</a></div>
     </section>`}).join('');
 }
 const bn=document.getElementById('btn-nr'),bf=document.getElementById('btn-fc');
