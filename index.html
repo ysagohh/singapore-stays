@@ -79,7 +79,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   <div class="eyebrow">Wedding trip · group of five</div>
   <h1>Singapore Stay Shortlist</h1>
   <div class="facts"><span><b>15–20 April 2027</b> · 5 nights</span><span><b>1 couple + 3 friends</b></span><span>Prices checked <b>28 Nov 2026</b> on Booking.com</span></div>
-  <p>Ten places that keep each friend's share under ₱20,000 for the whole stay. Every price is the total for 5 nights with taxes and fees included. The couple pays for their own room; the three friends split the triple.</p>
+  <p>Ten places that keep each friend's share under <span data-sgd="405.17" data-approx></span> for the whole stay. Every price is the total for 5 nights with taxes and fees included. The couple pays for their own room; the three friends split the triple.</p>
 </header>
 
 <section>
@@ -103,8 +103,8 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
 <section>
   <h2>Our pick</h2>
   <ul>
-    <li><b>Best overall: Hotel Grand Central.</b> Highest-rated of the two-room options, right behind Orchard Road, and free cancellation costs only about S$100 more for both rooms.</li>
-    <li><b>Cheapest two rooms: ibis budget Dahlia.</b> About ₱29,000 for the couple and ₱12,600 per friend, but it is in Geylang, further out and next to the red-light streets.</li>
+    <li><b>Best overall: Hotel Grand Central.</b> Highest-rated of the two-room options, right behind Orchard Road, and free cancellation costs only about <span data-sgd="102" data-approx></span> more for both rooms.</li>
+    <li><b>Cheapest two rooms: ibis budget Dahlia.</b> About <span data-sgd="586"></span> for the couple and <span data-sgd="255"></span> per friend, but it is in Geylang, further out and next to the red-light streets.</li>
     <li><b>Cheapest overall: one family room.</b> Rest and Relax Hostel or Owen House put all five in one room, which means the couple gets no privacy.</li>
   </ul>
 </section>
@@ -114,7 +114,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
 <section>
   <h2>Good to know</h2>
   <ul>
-    <li><b>The wedding venue is unknown.</b> A taxi or Grab from any of these to almost anywhere in Singapore takes 15–30 minutes and costs roughly S$15–30.</li>
+    <li><b>The wedding venue is unknown.</b> A taxi or Grab from any of these to almost anywhere in Singapore takes 15–30 minutes and costs roughly <span data-sgd="15" data-sgd2="30" data-approx></span>.</li>
     <li><b>No short Airbnb stays.</b> Private homes in Singapore cannot legally be rented for under three months, so hotels and hostels are the real options.</li>
     <li><b>Deal prices can change.</b> Owen House, Hotel Grand Central, Hotel Chancellor and Asphodel Inn were showing Black Friday prices when checked.</li>  </ul>
 </section>
@@ -134,12 +134,12 @@ const S=[
   five:[1026,null],fiveRoom:'Family Room with Bathroom: 4 single beds and 1 futon',fcBy:null,bf:true,
   sub:[8.7,7.8,8.1,8.0,8.2,8.6],
   rev:'Guests rate the staff, location and value highest. It is a hostel, so expect simple rooms and shared common areas; this room has its own bathroom.',
-  notes:['Breakfast is included.','Non-refundable only for this room.','The search listing showed S$858 for five, but the hotel page showed S$1,026. The higher figure is used here; check the page.']},
+  notes:['Breakfast is included.','Non-refundable only for this room.','The search listing showed <span data-sgd="858"></span> for five, but the hotel page showed <span data-sgd="1026"></span>. The higher figure is used here; check the page.']},
  {g:1,n:'Owen House by Hmlet',slug:'owen-house-by-hmlet',area:'Farrer Park',addr:'2 Owen Road',mrt:'Farrer Park station',sc:7.7,rv:'2,680',deal:true,
   five:[1577,1753],fiveRoom:'Family Double Room: 2 queen beds and 1 sofa bed',fcBy:'12 April',
   sub:[8.7,7.6,7.9,7.9,7.8,8.8],
   rev:'Location and staff score well. Facilities are the weakest category, which fits a no-frills city hotel.',
-  notes:['Free-cancellation rate lets you pay at the property.','Two separate rooms here cost more: about S$894 for a queen room plus S$1,227 for a three-person family room.']},
+  notes:['Free-cancellation rate lets you pay at the property.','Two separate rooms here cost more: about <span data-sgd="894"></span> for a queen room plus <span data-sgd="1227"></span> for a three-person family room.']},
  {g:2,n:'ibis budget Singapore Dahlia',slug:'ibis-budget-singapore-dahlia',area:'Geylang',addr:'10 Lorong 20 Geylang',mrt:'Aljunied station, about 10 minutes on foot',sc:7.2,rv:'113',
   two:[586,689],twoRoom:'Superior Double Room',three:[765,899],threeRoom:'Superior Triple Room',fcBy:'14 April',
   sub:[8.7,7.5,7.9,7.4,7.6,7.5],
@@ -174,7 +174,7 @@ const S=[
   two:[861,991],twoRoom:'Superior Double with window',three:[1099,1263],threeRoom:'Deluxe Triple with window: 1 double and 1 single bed',fcBy:'10 April',
   sub:[8.1,7.2,7.7,7.6,7.4,7.9],
   rev:'Newly renovated with middling scores across the board, from only 99 reviews.',
-  notes:['With free cancellation, each friend pays just over ₱20,000.','Also has a four-person room at S$1,277.']},
+  notes:['With free cancellation, each friend pays just over <span data-sgd="405.17" data-approx></span>.','Also has a four-person room at <span data-sgd="1277"></span>.']},
  {g:2,n:'Oxford Hotel',slug:'oxford',area:'Bras Basah',addr:'218 Queen Street',mrt:'Bras Basah and Bencoolen stations',sc:7.0,rv:'1,280',
   two:[null,830],twoRoom:'Standard Twin Room',three:[null,1140],threeRoom:'Superior Triple Room: 3 single beds',fcBy:'12 April',
   sub:[8.1,6.9,7.2,7.2,7.5,8.9],
@@ -237,10 +237,14 @@ function render(){
       <div class="btns"><a class="cta" href="${link(s)}" target="_blank" rel="noopener">See photos and book on Booking.com</a>
       <a class="cta alt" href="${maps(s)}" target="_blank" rel="noopener">Open in Google Maps</a></div>
     </section>`}).join('');
+  fill();
 }
 const bn=document.getElementById('btn-nr'),bf=document.getElementById('btn-fc');
 function set(m){mode=m;bn.setAttribute('aria-pressed',m==0);bf.setAttribute('aria-pressed',m==1);render()}
 bn.addEventListener('click',()=>set(0));bf.addEventListener('click',()=>set(1));
+function fill(){const [sym,r]=CUR[cur];const ap=v=>{const p=Math.pow(10,Math.floor(Math.log10(v))-1);return Math.round(v/p)*p};
+  document.querySelectorAll('[data-sgd]').forEach(e=>{const a=e.hasAttribute('data-approx');const g=x=>{const v=parseFloat(x)*r;return f(a?ap(v):v)};
+    e.textContent=sym+g(e.dataset.sgd)+(e.dataset.sgd2?'–'+g(e.dataset.sgd2):'')})}
 function setCur(c){cur=c;try{localStorage.setItem('cur',c)}catch(e){}
   Object.keys(CUR).forEach(k=>document.getElementById('cur-'+k).setAttribute('aria-pressed',k==c));render()}
 Object.keys(CUR).forEach(k=>document.getElementById('cur-'+k).addEventListener('click',()=>setCur(k)));
