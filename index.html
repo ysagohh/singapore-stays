@@ -55,6 +55,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
 @media (max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
 .pill{display:inline-block;font-size:.8rem;font-weight:600;padding:.2rem .6rem;border-radius:999px}
 .pill.good{background:var(--good-soft);color:var(--good)}
+.pill.top{background:var(--accent);color:var(--bg)}
 .pill.warn{background:var(--warn-soft);color:var(--warn)}
 .pills{display:flex;flex-wrap:wrap;gap:.4rem}
 .bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.35rem .6rem;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
@@ -79,11 +80,12 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   <div class="eyebrow">Wedding trip · group of five</div>
   <h1>Singapore Stay Shortlist</h1>
   <div class="facts"><span><b>15–20 April 2027</b> · 5 nights</span><span><b>1 couple + 3 friends</b></span><span>Prices checked <b>28 Nov 2026</b> on Booking.com</span></div>
-  <p>Ten places that keep each friend's share under <span data-sgd="405.17" data-approx></span> for the whole stay. Every price is the total for 5 nights with taxes and fees included. The couple pays for their own room; the three friends split the triple.</p>
+  <p>Ten places, ranked best to worst, that keep each friend's share under <span data-sgd="405.17" data-approx></span> for the whole stay. Every price is the total for 5 nights with taxes and fees included. The couple pays for their own room; the three friends split the triple.</p>
 </header>
 
 <section>
   <h2>Compare at a glance</h2>
+  <p class="note">Ranked best to worst on how nice the place is and how good its location is, going by guest scores for comfort, cleanliness, facilities and location. Price is not part of the ranking.</p>
   <p class="note">Non-refundable rates are cheapest. Switch to free cancellation if you want to be able to move once the wedding venue is announced.</p>
   <div style="display:flex;flex-wrap:wrap;gap:.75rem">
   <div class="toggle" role="group" aria-label="Currency">
@@ -181,6 +183,10 @@ const S=[
   rev:'The most central for sightseeing, and location is its top score. Facilities, cleanliness and comfort are the lowest on this list, so expect a dated hotel.',
   notes:['Every rate shown was free cancellation with payment at the property; there was no cheaper non-refundable price.','Walkable to the museums and Bugis.']}
 ];
+// Ranked best to worst on how nice the place is and its location (guest scores for comfort, cleanliness, facilities and location), not on price.
+const RANK=['grand-central','owen-house-by-hmlet','chancellor-orchard','wink-perak-road','arcadia','oxford','in-farrer-park','ibis-budget-singapore-tulip','fragrance-balestier','ibis-budget-singapore-dahlia'];
+const BADGE={'grand-central':'Best overall','wink-perak-road':'Cheapest overall','ibis-budget-singapore-dahlia':'Cheapest two rooms'};
+S.forEach(s=>s.rank=RANK.indexOf(s.slug)+1);S.sort((a,b)=>a.rank-b.rank);
 const SUB=['Staff','Facilities','Cleanliness','Comfort','Value','Location'];
 // Free-licence photos from Wikimedia Commons: [file, caption, author, licence, licence URL, source page]
 const CC='https://creativecommons.org/licenses/', WM='https://commons.wikimedia.org/wiki/File:';
@@ -211,20 +217,19 @@ const cell=(a,div)=>{const p=pick(a);if(!p)return '—';return money(p.v/(div||1
 const link=s=>`https://www.booking.com/hotel/sg/${s.slug}.html${Q}${s.g==1?1:2}`;
 function render(){
   let h='<thead><tr><th>Stay</th><th>Area</th><th class="num">Score</th><th class="num">Couple\'s room</th><th class="num">Triple room</th><th class="num">Each friend pays</th></tr></thead><tbody>';
-  h+='<tr class="group"><td colspan="6">One room for all five (split five ways)</td></tr>';
-  S.filter(s=>s.g==1).forEach(s=>{h+=`<tr><td><a href="#${s.slug}">${s.n}</a></td><td>${s.area}</td><td class="num">${s.sc}</td><td class="num">${cell(s.five,2.5)}<span class="sub">two-fifths share</span></td><td class="num">${cell(s.five)}<span class="sub">whole room</span></td><td class="num">${cell(s.five,5)}</td></tr>`});
-  h+='<tr class="group"><td colspan="6">Two rooms (couple + triple)</td></tr>';
-  S.filter(s=>s.g==2).forEach(s=>{h+=`<tr><td><a href="#${s.slug}">${s.n}</a></td><td>${s.area}</td><td class="num">${s.sc}</td><td class="num">${cell(s.two)}</td><td class="num">${cell(s.three)}</td><td class="num">${cell(s.three,3)}</td></tr>`});
+  S.forEach(s=>{const nm=`<td>${s.rank}. <a href="#${s.slug}">${s.n}</a>${BADGE[s.slug]?`<span class="sub">${BADGE[s.slug]}</span>`:''}${s.g==1?'<span class="sub">one room for all five</span>':''}</td><td>${s.area}</td><td class="num">${s.sc}</td>`;
+    h+=s.g==1?`<tr>${nm}<td class="num">${cell(s.five,2.5)}<span class="sub">two-fifths share</span></td><td class="num">${cell(s.five)}<span class="sub">whole room</span></td><td class="num">${cell(s.five,5)}</td></tr>`
+      :`<tr>${nm}<td class="num">${cell(s.two)}</td><td class="num">${cell(s.three)}</td><td class="num">${cell(s.three,3)}</td></tr>`});
   document.getElementById('summary').innerHTML=h+'</tbody>';
   document.getElementById('stays').innerHTML=S.map(s=>{
     const row=(label,room,a,div,who)=>`<tr><td><b>${label}</b><span class="sub">${room}</span></td><td class="num">${a[0]==null?money(null):money(a[0])}</td><td class="num">${a[1]==null?money(null):money(a[1])}</td></tr>`+
       (div?`<tr><td>${who}</td><td class="num">${a[0]==null?'—':money(a[0]/div)}</td><td class="num">${a[1]==null?'—':money(a[1]/div)}</td></tr>`:'');
     const rows=s.g==1?row('One room for five',s.fiveRoom,s.five,5,'Each person pays'):row("Couple's room",s.twoRoom,s.two)+row('Triple room',s.threeRoom,s.three,3,'Each friend pays');
-    const pills=[s.fcBy?`<span class="pill good">Free cancellation until ${s.fcBy} on the flexible rate</span>`:'<span class="pill warn">Non-refundable only</span>',
+    const pills=[BADGE[s.slug]?`<span class="pill top">${BADGE[s.slug]}</span>`:'',s.fcBy?`<span class="pill good">Free cancellation until ${s.fcBy} on the flexible rate</span>`:'<span class="pill warn">Non-refundable only</span>',
       s.bf?'<span class="pill good">Breakfast included</span>':'',s.deal?'<span class="pill warn">Black Friday price</span>':''].join('');
     const bars=s.sub.map((v,i)=>`<span>${SUB[i]}</span><span class="bar"><i style="width:${v*10}%"></i></span><span>${v.toFixed(1)}</span>`).join('');
     return `<section class="stay" id="${s.slug}">
-      <div class="stayhead"><div><div class="eyebrow">${s.area} · ${s.addr}</div><h3>${s.n}</h3></div><div class="score">${s.sc} <span>/ 10 from ${s.rv} reviews</span></div></div>
+      <div class="stayhead"><div><div class="eyebrow">${s.area} · ${s.addr}</div><h3>${s.rank}. ${s.n}</h3></div><div class="score">${s.sc} <span>/ 10 from ${s.rv} reviews</span></div></div>
       <div class="pills">${pills}</div>
       ${fig(s)}
       <div class="cols"><div>
