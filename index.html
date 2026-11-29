@@ -272,7 +272,7 @@ const LM=[['Marina Bay Sands',1.2834,103.8607],['Gardens by the Bay',1.2816,103.
     S.slice().reverse().forEach(s=>{const ll=LL[s.slug];if(!ll)return;pts.push(ll);
       L.marker(ll,{icon:L.divIcon({className:'',html:`<span class="pin">${s.rank}</span>`,iconSize:[28,28],iconAnchor:[14,14]}),title:s.rank+'. '+s.n,zIndexOffset:1000-s.rank*10}).addTo(map)
        .bindPopup(`<b>${s.rank}. ${s.n}</b><br>${s.area} · ${s.addr}<br><a href="#${s.slug}">See details</a>`)});
-    const W=[1.2952,103.8520];pts.push(W);
+    const W=[1.29519,103.85186];pts.push(W);
     L.marker(W,{icon:L.divIcon({className:'',html:'<span class="pin wed">♥</span>',iconSize:[32,32],iconAnchor:[16,16]}),title:'Wedding venue: CHIJMES',zIndexOffset:2000}).addTo(map)
      .bindTooltip('Wedding: CHIJMES',{permanent:true,direction:'left',offset:[-16,0],className:'lm wedl'})
      .bindPopup('<b>Wedding venue: CHIJMES</b><br>30 Victoria Street<br>The chapel from the Crazy Rich Asians wedding scene');
