@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" class="arch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Archived Singapore Stays</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column; a comparison table up top, then one section per stay with a cost table beside review scores. */
+:root{
+  /* Single light theme by choice: pink accent on a blush ground. */
+  color-scheme:light;
+  --bg:#fdf5f8; --surface:#ffffff; --fg:#2b1420; --muted:#7b5d6b; --line:#f1d8e2;
+  --accent:#c2185b; --accent-soft:#fce3ed; --warn:#a4550a; --warn-soft:#fbeedd; --good:#1d6b3a; --good-soft:#e2f3e7;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem 4rem}
+.wrap{max-width:60rem;margin:0 auto;display:flex;flex-direction:column;gap:2.5rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.35rem;font-weight:700}
+p{margin:0;max-width:65ch}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header{display:flex;flex-direction:column;gap:.75rem}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;color:var(--muted);font-size:.95rem}
+.facts b{color:var(--fg);font-weight:600}
+section{display:flex;flex-direction:column;gap:1rem}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);align-self:flex-start;flex-wrap:wrap}
+.toggle button{font:inherit;font-size:.9rem;font-weight:500;border:0;background:transparent;color:var(--muted);padding:.45rem .9rem;border-radius:999px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.swipe{display:inline-flex;align-items:center;gap:.4rem;margin:0 0 .4rem;padding:.25rem .7rem;border-radius:999px;background:var(--accent);color:var(--surface);font:600 .8rem var(--body)}
+.swipe b{display:inline-block;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.swipe b{animation:none}}
+.scroll{transition:box-shadow .2s}
+.scroll.more{box-shadow:inset -22px 0 16px -14px rgba(194,24,91,.55);border-right:3px solid var(--accent)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+.php{font-weight:600}
+.sub{display:block;color:var(--muted);font-size:.82rem}
+.group td{background:var(--accent-soft);font-weight:600;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.stay{border-top:2px solid var(--fg);padding-top:1.25rem;gap:1rem}
+.stayhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;align-items:baseline}
+.score{font-family:var(--display);font-weight:700;font-size:1.1rem;white-space:nowrap}
+.score span{font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.5rem}
+.cols>div{min-width:0;display:flex;flex-direction:column;gap:.75rem}
+@media (max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-block;font-size:.8rem;font-weight:600;padding:.2rem .6rem;border-radius:999px}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.top{background:var(--accent);color:var(--bg)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pills{display:flex;flex-wrap:wrap;gap:.4rem}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.35rem .6rem;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.3rem;max-width:65ch}
+.cta{display:inline-block;align-self:flex-start;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;padding:.6rem 1rem;border-radius:8px}
+.cta.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+figure{margin:0;display:flex;flex-direction:column;gap:.4rem}
+figure img{display:block;width:100%;max-width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:10px;background:var(--accent-soft)}
+@media (max-width:720px){figure img{aspect-ratio:16/10}}
+figcaption{font-size:.8rem;color:var(--muted)}
+.note{color:var(--muted);font-size:.9rem}
+#map{height:26rem;max-height:70vh;border-radius:10px;border:1px solid var(--line);background:var(--accent-soft);z-index:0}
+.pin{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--surface);font:700 .85rem var(--body);border:2px solid var(--surface);box-shadow:0 1px 4px rgba(43,20,32,.45)}
+.pin.wed{width:32px;height:32px;background:var(--fg);font-size:1rem}
+.leaflet-tooltip.wedl{background:var(--fg);color:var(--surface);border-color:var(--fg)}
+.leaflet-tooltip.wedl::before{display:none}
+.leaflet-tooltip.lm{background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:none;font:600 .72rem var(--body);padding:1px 5px}
+.leaflet-tooltip.lm::before{display:none}
+html.arch .only-main,html:not(.arch) .only-arch{display:none!important}
+.pill.pick{background:var(--fg);color:var(--surface)}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem;display:flex;flex-direction:column;gap:.5rem}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Wedding trip · group of five</div>
+  <h1><span class="only-main">Singapore Stay Shortlist</span><span class="only-arch">Archived Options</span></h1>
+  <div class="facts"><span><b>15–20 April 2027</b> · 5 nights</span><span><b>1 couple + 3 friends</b></span><span class="only-main">Prices checked <b>1 Dec 2026</b> on Booking.com</span><span class="only-arch">Prices checked <b>29 Nov 2026</b> on Booking.com</span></div>
+  <p class="only-main">Seven hotels within about a 10-minute walk of the wedding venue, CHIJMES, ranked best to worst. Each has a room for the couple and a triple room for the three friends. Every price is the total for 5 nights with taxes and fees included. Only Oxford Hotel keeps each friend under <span data-sgd="405.17" data-approx></span>; the others come to about <span data-sgd="480" data-sgd2="531" data-approx></span> each.</p>
+  <p class="only-main note">Earlier options further from the venue are on the <a href="archive.html">archive page</a>.</p>
+  <p class="only-arch"><b>Archive.</b> These four were on the shortlist before the group chose to stay near the wedding venue. They are kept here for reference, with prices as checked on 29 November 2026. <a href="./">Back to the main shortlist</a>.</p>
+</header>
+
+<section>
+  <h2>Compare at a glance</h2>
+  <p class="note">Ranked best to worst on how nice the place is and how good its location is, going by guest scores for comfort, cleanliness, facilities and location. Price is not part of the ranking.</p>
+  <p class="note">Non-refundable rates are cheapest. Switch to free cancellation if you want to keep the option of changing your mind.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:.75rem">
+  <div class="toggle" role="group" aria-label="Currency">
+    <button id="cur-PHP" type="button" aria-pressed="true">₱ PHP</button>
+    <button id="cur-CAD" type="button" aria-pressed="false">C$ CAD</button>
+    <button id="cur-SGD" type="button" aria-pressed="false">S$ SGD</button>
+  </div>
+  <div class="toggle" role="group" aria-label="Rate type">
+    <button id="btn-nr" type="button" aria-pressed="true">Cheapest (non-refundable)</button>
+    <button id="btn-fc" type="button" aria-pressed="false">Free cancellation</button>
+  </div>
+  </div>
+  <div class="scroll"><table id="summary"></table></div>
+  <p class="note">Converted at S$1 = ₱49.35 = C$1.106 (1 Dec 2026). Your card's rate will differ slightly.</p>
+</section>
+
+<section id="where">
+  <h2>Where they are</h2>
+  <p class="note">Numbered pins match the ranking; tap one for the hotel's name. The heart is the wedding venue, CHIJMES. Dark dots are landmarks for reference.</p>
+  <div id="map" role="region" aria-label="Map of the stays and the wedding venue"></div>
+</section>
+
+<section class="only-main">
+  <h2>Our pick</h2>
+  <ul>
+    <li><b>Best overall: Hotel Royal Queens.</b> The best-reviewed of the seven, with the top cleanliness and comfort scores, and about a 4-minute walk to CHIJMES. It is also the most expensive.</li>
+    <li><b>Cheapest overall: Oxford Hotel.</b> About <span data-sgd="830"></span> for the couple and <span data-sgd="380"></span> per friend with free cancellation, but it is the most dated.</li>
+    <li><b>Denise's picks.</b> Victoria Hotel is the closest to the venue, about a 4-minute walk. Hotel NuVe Heritage has no rooms listed for these dates yet.</li>
+  </ul>
+</section>
+
+<div id="stays" style="display:flex;flex-direction:column;gap:2.5rem"></div>
+
+<section>
+  <h2>Good to know</h2>
+  <ul>
+    <li><b>The wedding is at CHIJMES.</b> The former convent chapel at 30 Victoria Street, where the Crazy Rich Asians wedding scene was filmed. <span class="only-main">Every hotel on this page is within about a 10-minute walk.</span><span class="only-arch">From these hotels, a taxi or Grab should take about 5–15 minutes and cost roughly <span data-sgd="8" data-sgd2="15" data-approx></span>.</span></li>
+    <li><b>No short Airbnb stays.</b> Private homes in Singapore cannot legally be rented for under three months, so hotels are the real option.</li>
+    <li class="only-arch"><b>Deal prices can change.</b> Owen House, Hotel Grand Central and Hotel Chancellor were showing Black Friday prices when checked.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Scores are Booking.com guest ratings out of 10. Review notes are a summary of those category scores, written for this page.</span>
+  <span>Walking times to CHIJMES are estimates from straight-line distance. Nearest-station notes are approximate. Confirm room type, bed setup and cancellation terms on the booking page before paying.</span>
+</footer>
+</div>
+
+<script>
+const PHP=49.3473, CAD=1.10579;
+const ARCH=document.documentElement.classList.contains('arch');
+const Q='?checkin=2027-04-15&checkout=2027-04-20&group_children=0&selected_currency=SGD&group_adults=5&no_rooms=';
+// two/three/five: [non-refundable total SGD, free-cancellation total SGD]; null = not offered
+const ALL=[
+ {g:2,n:'Owen House by Hmlet',slug:'owen-house-by-hmlet',arch:1,area:'Farrer Park',addr:'2 Owen Road',mrt:'Farrer Park station',sc:7.7,rv:'2,680',deal:true,
+  two:[894,993],twoRoom:'Deluxe Queen Room: 1 queen bed',three:[1227,1364],threeRoom:'Family Room with Balcony (sleeps 3)',fcBy:'12 April',
+  sub:[8.7,7.6,7.9,7.9,7.8,8.8],
+  rev:'Location and staff score well. Facilities are the weakest category, which fits a no-frills city hotel.',
+  notes:['Free-cancellation rate lets you pay at the property.','The triple works out to about <span data-sgd="409"></span> per friend, just over the <span data-sgd="405.17" data-approx></span> target.','The listing for the family room only describes a queen bed; check the bed setup for three on the booking page.','A twin room for the couple is <span data-sgd="944"></span>.']},
+ {g:2,n:'Arcadia Hotel',slug:'arcadia',arch:1,area:'Lavender',addr:'32 Hamilton Road',mrt:'Lavender and Bendemeer stations',sc:7.0,rv:'278',
+  two:[729,null],twoRoom:'Superior Queen Room',three:[1035,null],threeRoom:'Family Room: 1 double and 1 single bed',fcBy:null,bf:true,
+  sub:[8.3,7.4,7.7,7.8,7.3,8.5],
+  rev:'Location and staff are the strong points. Value for money is its lowest score.',
+  notes:['Breakfast is included in both rooms.','Non-refundable only, though the listing says dates can be rescheduled.']},
+ {g:2,n:'Hotel Grand Central',slug:'grand-central',arch:1,area:'Orchard',addr:'22 Cavenagh Road',mrt:'Somerset station',sc:7.8,rv:'1,044',deal:true,
+  two:[831,875],twoRoom:'Deluxe Double or Twin Room',three:[1097,1155],threeRoom:'Deluxe Triple Room: 1 queen and 1 single bed',fcBy:'13 April',
+  sub:[8.4,7.6,8.2,8.3,7.9,9.1],
+  rev:'The best-reviewed of the five. Guests praise the quiet, central spot just behind Orchard Road and clean, compact rooms that appear recently refurbished.',
+  notes:['Has a swimming pool.','Free-cancellation rate lets you pay at the property.']},
+ {g:2,n:'Hotel Chancellor@Orchard',slug:'chancellor-orchard',arch:1,area:'Orchard',addr:'28 Cavenagh Road',mrt:'Somerset station',sc:7.3,rv:'524',deal:true,
+  two:[831,875],twoRoom:'Deluxe Double or Twin Room',three:[1097,1155],threeRoom:'Deluxe Triple Room',fcBy:'13 April',
+  sub:[8.1,7.2,7.9,7.9,7.4,8.8],
+  rev:'Next door to Hotel Grand Central at the same price, with slightly lower scores in every category.',
+  notes:['Has a swimming pool.','A fallback if Grand Central sells out.']},
+ {g:2,n:'Hotel Royal Queens',slug:'royal-queens',area:'Bras Basah',addr:'12 Queen Street',mrt:'Bras Basah and Bencoolen stations',sc:8.4,rv:'1,099',walk:'4-minute',
+  two:[1103,1241],twoRoom:'Executive King Room',three:[1592,1673],threeRoom:'Executive Family Room: 1 double and 1 single bed',fcBy:'13 April',
+  sub:[9.2,8.2,8.8,8.8,8.2,9.3],
+  rev:'The best-reviewed of the seven, with the top scores here for cleanliness and comfort and very high staff and location scores.',
+  notes:['The most expensive couple\'s room on this list.','Free cancellation costs only about <span data-sgd="219" data-approx></span> more for both rooms.']},
+ {g:2,n:'Hotel Mi Bencoolen',slug:'mi',area:'Bras Basah',addr:'41 Bencoolen Street',mrt:'Bencoolen and Bras Basah stations',sc:8.1,rv:'5,338',walk:'8-minute',
+  two:[1146,null],twoRoom:'Superior Double Room',three:[1573,null],threeRoom:'Triple Room: 1 double and 1 single bed',fcBy:null,
+  sub:[9.1,8.1,8.4,8.4,8.0,9.3],
+  rev:'A modern hotel with high staff and location scores from over 5,000 reviews, so the rating is reliable.',
+  notes:['Non-refundable only for these rooms.']},
+ {g:2,n:'Victoria Hotel',slug:'victoria-a-nuve-group-collection',area:'Bugis',addr:'87 Victoria Street',mrt:'Bugis and Bras Basah stations',sc:7.9,rv:'785',walk:'4-minute',pick:true,
+  two:[692,864],twoRoom:'Superior Queen Room',three:[1577,1970],threeRoom:'Family Room: 1 king and 1 single bed',fcBy:'13 April',
+  sub:[9.2,7.8,8.3,8.3,8.0,9.3],
+  rev:'Staff and location score highest. Facilities are the weakest category.',
+  notes:['The closest hotel to CHIJMES on this list.','Run by the NuVe group, like Hotel NuVe Heritage.','Free cancellation adds about a quarter to the price.']},
+ {g:2,n:'Hotel NuVe Heritage',slug:'adonis',area:'Bugis',addr:'13 Purvis Street',mrt:'City Hall and Bugis stations',sc:7.9,rv:'421',walk:'7-minute',pick:true,na:true,
+  sub:[8.9,8.0,8.3,8.4,7.8,9.1],
+  rev:'Location and staff score highest. Value for money is its lowest score.',
+  notes:['Booking.com and Expedia both showed no rooms for 15–20 April when checked. That may just mean those dates are not open yet, so check again later or contact the hotel.']},
+ {g:2,n:'Park View Hotel',slug:'park-view',area:'Bugis',addr:'81 Beach Road',mrt:'Bugis and Esplanade stations',sc:7.9,rv:'3,975',walk:'9-minute',bf:true,
+  two:[687,884],twoRoom:'Standard Double or Twin Room',three:[null,1554],threeRoom:'Deluxe Triple Room: 1 queen and 1 single bed',fcBy:'8 April',
+  sub:[8.4,7.7,8.2,8.2,8.1,9.2],
+  rev:'Location is its top score; the other scores are solid but unremarkable.',
+  notes:['Breakfast is included in both rooms.','The triple is only offered with free cancellation.']},
+ {g:2,n:'YMCA One Orchard',slug:'ymca-one-orchard',area:'Dhoby Ghaut',addr:'1 Orchard Road',mrt:'Dhoby Ghaut and Bras Basah stations',sc:7.9,rv:'3,771',walk:'8-minute',
+  two:[null,809],twoRoom:'Standard Twin Room',three:[1439,null],threeRoom:'Standard Triple Room: 2 single beds and 1 sofa bed',fcBy:'10 April on the couple\'s room',
+  sub:[8.8,7.7,8.0,8.0,8.1,9.2],
+  rev:'A simple hotel run by the YMCA, with good staff and location scores.',
+  notes:['The couple\'s room is only offered with free cancellation, and the triple only non-refundable.','The third person in the triple sleeps on a sofa bed.']},
+ {g:2,n:'Oxford Hotel',slug:'oxford',area:'Bras Basah',addr:'218 Queen Street',mrt:'Bras Basah and Bencoolen stations',sc:7.0,rv:'1,280',
+  two:[null,830],twoRoom:'Standard Twin Room',three:[null,1140],threeRoom:'Superior Triple Room: 3 single beds',fcBy:'12 April',
+  sub:[8.1,6.9,7.2,7.2,7.5,8.9],walk:'5-minute',
+  rev:'Location is its top score. Facilities, cleanliness and comfort are the lowest on this list, so expect a dated hotel.',
+  notes:['Every rate shown was free cancellation with payment at the property; there was no cheaper non-refundable price.','On the same street as Hotel Royal Queens.','Walkable to the museums and Bugis.']}
+];
+// Ranked best to worst on how nice the place is and its location (guest scores for comfort, cleanliness, facilities and location), not on price.
+const RANK=ARCH?['grand-central','owen-house-by-hmlet','chancellor-orchard','arcadia']:['royal-queens','mi','victoria-a-nuve-group-collection','adonis','park-view','ymca-one-orchard','oxford'];
+const BADGE=ARCH?{}:{'royal-queens':'Best overall','oxford':'Cheapest overall','victoria-a-nuve-group-collection':'Closest to the wedding'};
+const S=ALL.filter(s=>!!s.arch==ARCH);
+S.forEach(s=>s.rank=RANK.indexOf(s.slug)+1);S.sort((a,b)=>a.rank-b.rank);
+const AREA={
+ 'Orchard':"Singapore's main shopping street. Plenty to eat and buy, but most sights are a short MRT ride away.",
+ 'Farrer Park':"The edge of Little India. Cheap eats and the 24-hour Mustafa Centre, 2–4 MRT stops from the main sights.",
+ 'Lavender':"Old shophouse streets with cafés and hawker food. Good value and a few MRT stops from the centre.",
+ 'Bras Basah':"Central and walkable to the museums, Bugis and City Hall, with Marina Bay a short ride away.",
+ 'Bugis':"Next to Kampong Glam and Haji Lane, with cafés, bars, street art and street food. Central and walkable to the wedding.",
+ 'Dhoby Ghaut':"The bottom end of Orchard Road beside Fort Canning Park, with the malls on one side and the museums on the other.",
+};
+const SUB=['Staff','Facilities','Cleanliness','Comfort','Value','Location'];
+// Free-licence photos from Wikimedia Commons: [file, caption, author, licence, licence URL, source page]
+const CC='https://creativecommons.org/licenses/', WM='https://commons.wikimedia.org/wiki/File:';
+const IMG={
+ 'owen-house-by-hmlet':['owen','Owen House on the corner of Owen Road, 2025','Chainwit.','CC BY 4.0',CC+'by/4.0',WM+'Owen_Rd_%26_Serangoon_Rd_Junction_in_Rochor_SG_(2025).jpg'],
+ 'arcadia':['arcadia','Arcadia Hotel, 2023','Robert Sim','CC BY-SA 4.0',CC+'by-sa/4.0',WM+'Arcadia_Hotel,_Singapore_-_20231209_RSKY.jpg'],
+ 'grand-central':['grandcentral','Hotel Grand Central in 2005; reviews say it has been refurbished since','Sengkang','Copyrighted free use','',WM+'Hotel_Grand_Central,_Dec_05.JPG'],
+ 'chancellor-orchard':['emerald','Emerald Hill Road with Orchard Central behind, a short walk from the hotel, 2023','Renek78','CC0',CC.replace('licenses/','publicdomain/zero/1.0/'),WM+'Emerald_Hill_Road,_Singapore_in_2023.jpg'],
+ 'royal-queens':['royalq','A room at the hotel in 2010, when it was called Hotel Royal @ Queens','Andy Mitchell','CC BY-SA 2.0',CC+'by-sa/2.0',WM+'Hotel_Royal_@_Queens_room,_Singapore_(4448418128).jpg'],
+ 'mi':['mi','The hotel\'s entrance on Bencoolen Street, 2024','LN9267','CC BY-SA 4.0',CC+'by-sa/4.0',WM+'Hotel_Mi_Bencoolen_01-12-2024(3).jpg'],
+ 'victoria-a-nuve-group-collection':['victoria','Victoria Street in Bugis, near the hotel, 2017','Orderinchaos','CC BY-SA 4.0',CC+'by-sa/4.0',WM+'Bugis_-_Victoria_Street_and_CapitaMall.jpg'],
+ 'adonis':['purvis2','Shophouses on Purvis Street, the hotel\'s street, in 2005','Sengkang','Copyrighted free use','',WM+'Purvis_Street,_Dec_05.JPG'],
+ 'park-view':['kgpark','Kampong Glam Park, further along Beach Road from the hotel, 2025','GoAheadFan95','CC BY-SA 4.0',CC+'by-sa/4.0',WM+'Kampong_Glam_Park.jpg'],
+ 'oxford':['queen','Queen Street, the hotel\'s street, in 2006','Terence Ong','CC BY 2.5',CC+'by/2.5',WM+'Queen_Street,_Singapore_4.JPG']
+};
+const fig=s=>{const m=IMG[s.slug];if(!m)return '';const lic=m[4]?`<a href="${m[4]}" target="_blank" rel="noopener">${m[3]}</a>`:m[3];
+  return `<figure><img src="img/${m[0]}.jpg" alt="${m[1]}" loading="lazy"><figcaption>${m[1]}. Photo: <a href="${m[5]}" target="_blank" rel="noopener">${m[2]}, Wikimedia Commons</a>, ${lic}, cropped.</figcaption></figure>`};
+const maps=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.n+', '+s.addr+', Singapore');
+let mode=0;
+const f=(n,d)=>Math.round(n).toLocaleString('en-US');
+const CUR={PHP:['₱',PHP],CAD:['C$',CAD],SGD:['S$',1]};
+let cur='PHP';
+try{const c=localStorage.getItem('cur');if(CUR[c])cur=c}catch(e){}
+const money=s=>s==null?'<span class="sub">Not offered</span>':`<span class="php">${CUR[cur][0]}${f(s*CUR[cur][1])}</span>`;
+// fall back to the other rate type when one is missing, and say so
+const pick=a=>a?(a[mode]!=null?{v:a[mode],alt:false}:{v:a[1-mode],alt:true}):null;
+const cell=(a,div)=>{const p=pick(a);if(!p)return '—';return money(p.v/(div||1))+(p.alt?`<span class="sub">${mode?'non-refundable only':'free cancellation only'}</span>`:'')};
+const link=s=>`https://www.booking.com/hotel/sg/${s.slug}.html${Q}${s.g==1?1:2}`;
+function render(){
+  let h='<thead><tr><th>Stay</th><th>Area</th><th class="num">Score</th><th class="num">Couple\'s room</th><th class="num">Triple room</th><th class="num">Each friend pays</th></tr></thead><tbody>';
+  S.forEach(s=>{const nm=`<td>${s.rank}. <a href="#${s.slug}">${s.n}</a>${BADGE[s.slug]?`<span class="sub">${BADGE[s.slug]}</span>`:''}${s.pick?'<span class="sub">Denise\'s pick</span>':''}${s.g==1?'<span class="sub">one room for all five</span>':''}</td><td>${s.area}${s.walk?`<span class="sub">${s.walk} walk to CHIJMES</span>`:''}</td><td class="num">${s.sc}</td>`;
+    h+=s.g==1?`<tr>${nm}<td class="num">${cell(s.five,2.5)}<span class="sub">two-fifths share</span></td><td class="num">${cell(s.five)}<span class="sub">whole room</span></td><td class="num">${cell(s.five,5)}</td></tr>`
+      :s.na?`<tr>${nm}<td class="num" colspan="3"><span class="sub">No rooms listed for these dates yet</span></td></tr>`:`<tr>${nm}<td class="num">${cell(s.two)}</td><td class="num">${cell(s.three)}</td><td class="num">${cell(s.three,3)}</td></tr>`});
+  document.getElementById('summary').innerHTML=h+'</tbody>';
+  document.getElementById('stays').innerHTML=S.map(s=>{
+    const row=(label,room,a,div,who)=>`<tr><td><b>${label}</b><span class="sub">${room}</span></td><td class="num">${a[0]==null?money(null):money(a[0])}</td><td class="num">${a[1]==null?money(null):money(a[1])}</td></tr>`+
+      (div?`<tr><td>${who}</td><td class="num">${a[0]==null?'—':money(a[0]/div)}</td><td class="num">${a[1]==null?'—':money(a[1]/div)}</td></tr>`:'');
+    const rows=s.na?'<tr><td colspan="3">No rooms listed for 15–20 April yet.</td></tr>':s.g==1?row('One room for five',s.fiveRoom,s.five,5,'Each person pays'):row("Couple's room",s.twoRoom,s.two)+row('Triple room',s.threeRoom,s.three,3,'Each friend pays');
+    const pills=[BADGE[s.slug]?`<span class="pill top">${BADGE[s.slug]}</span>`:'',s.pick?'<span class="pill pick">Denise\'s pick</span>':'',s.na?'<span class="pill warn">No rooms listed yet</span>':s.fcBy?`<span class="pill good">Free cancellation until ${s.fcBy} on the flexible rate</span>`:'<span class="pill warn">Non-refundable only</span>',
+      s.bf?'<span class="pill good">Breakfast included</span>':'',s.deal?'<span class="pill warn">Black Friday price</span>':''].join('');
+    const bars=s.sub.map((v,i)=>`<span>${SUB[i]}</span><span class="bar"><i style="width:${v*10}%"></i></span><span>${v.toFixed(1)}</span>`).join('');
+    return `<section class="stay" id="${s.slug}">
+      <div class="stayhead"><div><div class="eyebrow">${s.area} · ${s.addr}</div><h3>${s.rank}. ${s.n}</h3></div><div class="score">${s.sc} <span>/ 10 from ${s.rv} reviews</span></div></div>
+      <div class="pills">${pills}</div>
+      ${fig(s)}
+      <p class="note"><b>The area:</b> ${AREA[s.area]}</p>
+      <div class="cols"><div>
+        <div class="scroll"><table><thead><tr><th>5 nights, taxes included</th><th class="num">Non-refundable</th><th class="num">Free cancellation</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <ul>${s.notes.map(n=>`<li>${n}</li>`).join('')}${s.walk?`<li>About a ${s.walk} walk to CHIJMES.</li>`:''}<li>Getting around: ${s.mrt}.</li></ul>
+      </div><div>
+        <div class="eyebrow">What guests say</div><p>${s.rev}</p>
+        <div class="bars">${bars}</div>
+      </div></div>
+      <div class="btns"><a class="cta" href="${link(s)}" target="_blank" rel="noopener">See photos and book on Booking.com</a>
+      <a class="cta alt" href="${maps(s)}" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    </section>`}).join('');
+  fill();cues();
+}
+function cues(){document.querySelectorAll('.scroll').forEach(el=>{let h=el.previousElementSibling;
+  if(!h||!h.classList.contains('swipe')){h=document.createElement('div');h.className='swipe';h.innerHTML='Swipe the table sideways for more <b>→</b>';el.before(h)}
+  const u=()=>{const over=el.scrollWidth>el.clientWidth+2;h.hidden=!over;el.classList.toggle('more',over&&el.scrollLeft+el.clientWidth<el.scrollWidth-2)};
+  if(!el._c){el._c=1;el.addEventListener('scroll',u,{passive:true})}u()})}
+addEventListener('resize',()=>cues());
+const bn=document.getElementById('btn-nr'),bf=document.getElementById('btn-fc');
+function set(m){mode=m;bn.setAttribute('aria-pressed',m==0);bf.setAttribute('aria-pressed',m==1);render()}
+bn.addEventListener('click',()=>set(0));bf.addEventListener('click',()=>set(1));
+function fill(){const [sym,r]=CUR[cur];const ap=v=>{const p=Math.pow(10,Math.floor(Math.log10(v))-1);return Math.round(v/p)*p};
+  document.querySelectorAll('[data-sgd]').forEach(e=>{const a=e.hasAttribute('data-approx');const g=x=>{const v=parseFloat(x)*r;return f(a?ap(v):v)};
+    e.textContent=sym+g(e.dataset.sgd)+(e.dataset.sgd2?'–'+g(e.dataset.sgd2):'')})}
+function setCur(c){cur=c;try{localStorage.setItem('cur',c)}catch(e){}
+  Object.keys(CUR).forEach(k=>document.getElementById('cur-'+k).setAttribute('aria-pressed',k==c));render()}
+Object.keys(CUR).forEach(k=>document.getElementById('cur-'+k).addEventListener('click',()=>setCur(k)));
+setCur(cur);
+// Map: coordinates from OpenStreetMap address lookups. The two Cavenagh Road hotels are 30 m apart, so pin 3 is nudged east to stay visible.
+const LL={'royal-queens':[1.29756,103.85223],'mi':[1.29896,103.85001],'victoria-a-nuve-group-collection':[1.29713,103.85240],'adonis':[1.29651,103.85534],'park-view':[1.29722,103.85649],'ymca-one-orchard':[1.29778,103.84796],'wink-perak-road':[1.30445,103.85293],'owen-house-by-hmlet':[1.31170,103.85497],'ibis-budget-singapore-dahlia':[1.31224,103.88110],'fragrance-balestier':[1.32196,103.85266],'ibis-budget-singapore-tulip':[1.31175,103.87772],'arcadia':[1.31141,103.86135],'grand-central':[1.30129,103.84177],'chancellor-orchard':[1.30139,103.84275],'in-farrer-park':[1.31505,103.85724],'oxford':[1.29803,103.85180]};
+const LM=[['Marina Bay Sands',1.2834,103.8607],['Gardens by the Bay',1.2816,103.8636],['Merlion',1.2868,103.8545],['Chinatown',1.2836,103.8443],['Orchard Road',1.3040,103.8318],['Clarke Quay',1.2906,103.8465],['Bugis',1.3006,103.8559]];
+(function(){
+  const el=document.getElementById('map');
+  if(!/github\.io$/.test(location.hostname)){el.outerHTML='<p class="note">The interactive map is on the public page: <a href="https://ysagohh.github.io/singapore-stays/#where" target="_blank" rel="noopener">ysagohh.github.io/singapore-stays</a>.</p>';return}
+  const css=document.createElement('link');css.rel='stylesheet';css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(css);
+  const js=document.createElement('script');js.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+  js.onload=()=>{
+    const map=L.map(el,{scrollWheelZoom:false});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+    const pts=[];
+    LM.forEach(m=>{if(ARCH)pts.push([m[1],m[2]]);L.circleMarker([m[1],m[2]],{radius:5,color:'#2b1420',weight:1,fillColor:'#2b1420',fillOpacity:1}).addTo(map).bindTooltip(m[0],{permanent:true,direction:'right',offset:[6,0],className:'lm'})});
+    S.slice().reverse().forEach(s=>{const ll=LL[s.slug];if(!ll)return;pts.push(ll);
+      L.marker(ll,{icon:L.divIcon({className:'',html:`<span class="pin">${s.rank}</span>`,iconSize:[28,28],iconAnchor:[14,14]}),title:s.rank+'. '+s.n,zIndexOffset:1000-s.rank*10}).addTo(map)
+       .bindPopup(`<b>${s.rank}. ${s.n}</b><br>${s.area} · ${s.addr}<br><a href="#${s.slug}">See details</a>`)});
+    const W=[1.29519,103.85186];pts.push(W);
+    L.marker(W,{icon:L.divIcon({className:'',html:'<span class="pin wed">♥</span>',iconSize:[32,32],iconAnchor:[16,16]}),title:'Wedding venue: CHIJMES',zIndexOffset:2000}).addTo(map)
+     .bindTooltip('Wedding: CHIJMES',{permanent:true,direction:'left',offset:[-16,0],className:'lm wedl'})
+     .bindPopup('<b>Wedding venue: CHIJMES</b><br>30 Victoria Street<br>The chapel from the Crazy Rich Asians wedding scene');
+    map.fitBounds(pts,{padding:[30,30]});
+  };
+  document.head.appendChild(js);
+})();
+</script>
+
+</body>
+</html>
